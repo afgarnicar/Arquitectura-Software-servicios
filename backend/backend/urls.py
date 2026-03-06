@@ -17,9 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import RedirectView
+from api.views import TodoListCreate
 
 urlpatterns = [
     path('', RedirectView.as_view(url='admin/', permanent=False)),
     path('admin/', admin.site.urls),
-    path('api/', include('api.urls')) # Include urls from API.
+    path('api/', include('api.urls')), # Include urls from API.
+    path('todos', TodoListCreate.as_view(), name='todos-no-slash'),
+    path('todos/', TodoListCreate.as_view(), name='todos'),
 ]
