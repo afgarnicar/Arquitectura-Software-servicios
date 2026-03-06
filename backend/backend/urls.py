@@ -22,7 +22,9 @@ from api.views import TodoListCreate
 urlpatterns = [
     path('', RedirectView.as_view(url='admin/', permanent=False)),
     path('admin/', admin.site.urls),
+    path('api-auth/', include('rest_framework.urls')),
     path('api/', include('api.urls')), # Include urls from API.
     path('todos', TodoListCreate.as_view(), name='todos-no-slash'),
     path('todos/', TodoListCreate.as_view(), name='todos'),
+    
 ]
